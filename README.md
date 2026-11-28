@@ -12,9 +12,7 @@ Una versione web in italiano di **Scoundrel**, il gioco di carte solitario di Za
 
 ## Gioca
 
-Il gioco è disponibile direttamente su GitHub Pages:
-
-**https://tagtthespellcaster.github.io/scoundrel/**
+[Puoi giocarci qui](https://tagtthespellcaster.github.io/scoundrel/)
 
 Non è richiesta alcuna installazione e non è necessario avviare un server locale.
 
