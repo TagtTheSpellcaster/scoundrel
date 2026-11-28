@@ -16,7 +16,6 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  height: auto;
   overflow-x: hidden;
   overflow-y: auto;
   background: var(--bg) url("../sfondo.jpg") center top / cover fixed no-repeat;
@@ -28,12 +27,10 @@ main {
   position: relative;
   width: min(900px, calc(100% - 32px));
   min-height: 100dvh;
-  height: auto;
   margin: 0 auto;
   padding: 16px 0 18px;
   display: flex;
   flex-direction: column;
-  overflow: visible;
 }
 
 header {
@@ -197,12 +194,11 @@ h2 {
   background: transparent;
   border: 0;
   display: block;
-  overflow: hidden;
   aspect-ratio: 243 / 400;
   height: 100%;
   max-height: 40vh;
   max-width: 23%;
-  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .card img {
@@ -213,6 +209,7 @@ h2 {
   border-radius: 7px;
   box-shadow: 0 3px 10px rgb(0 0 0 / .35);
   user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover:not(:disabled) img,
@@ -369,83 +366,102 @@ dialog.modal::backdrop {
   margin: 40px 0 12px;
 }
 
-/* Regole */
+/* Pagina delle regole */
 .rules {
   max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+.rules header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.rules h1 {
+  margin-bottom: 4px;
+}
+
+.rules header p {
+  margin: 4px 0;
+}
+
+.rules section {
+  margin: 0 0 30px;
 }
 
 .rules h2 {
-  margin-top: 24px;
-  margin-bottom: 9px;
+  margin: 0 0 10px;
+}
+
+.rules h3 {
+  margin: 22px 0 8px;
+}
+
+.rules p,
+.rules li {
+  line-height: 1.55;
+}
+
+.rules ul,
+.rules ol {
+  padding-left: 24px;
 }
 
 .rules ul {
   margin-top: 6px;
-  padding-left: 24px;
 }
 
 .rules li {
   margin: 5px 0;
 }
 
-.rules-examples {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.rules-example {
-  display: grid;
-  grid-template-columns: 245px 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 12px 14px;
-  background: rgb(34 34 34 / .84);
-  border: 1px solid var(--border);
+.rules .example {
+  margin: 18px 0 24px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 8px;
+  background: rgba(0, 0, 0, .24);
 }
 
-.example-cards {
+.rules .example-title {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.rules .cards {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 100px;
+  gap: 12px;
+  margin: 12px 0;
+  flex-wrap: wrap;
 }
 
-.example-cards img {
+.rules .card-example {
   width: 61px;
   height: 100px;
-  object-fit: cover;
-  border-radius: 4px;
-  box-shadow: 0 2px 6px rgb(0 0 0 / .35);
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 
-.example-symbol {
-  font-size: 1.25rem;
-  color: var(--muted);
+.rules .arrow {
+  font-size: 1.15rem;
+  opacity: .8;
+}
+
+.rules .calculation {
+  margin: 8px 0 0;
   font-weight: 600;
 }
 
-.rules-example strong {
-  color: #f0f0f0;
+.rules .note {
+  opacity: .88;
+  font-size: .95rem;
 }
 
-.rules-example p {
-  margin: 5px 0 0;
-  color: #ddd;
-}
-
-.rules-source {
-  margin-top: 26px;
-  color: var(--muted);
-  font-size: .85rem;
-  text-align: center;
-}
-
-.rules-source em {
-  font-style: italic;
+.rules .important {
+  padding-left: 14px;
+  border-left: 3px solid rgba(255, 255, 255, .35);
 }
 
 /* Media Queries per Mobile */
@@ -490,18 +506,5 @@ dialog.modal::backdrop {
   .card-info {
     min-height: 96px;
     height: auto;
-  }
-
-  .rules-example {
-    grid-template-columns: 1fr;
-    gap: 9px;
-  }
-  
-  .example-cards {
-    min-height: 100px;
-  }
-  
-  .rules-example p {
-    margin-top: 5px;
   }
 }

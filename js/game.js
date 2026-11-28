@@ -35,7 +35,8 @@ export class ScoundrelGame {
       && this.room.length === 4;
   }
 
-  startTurn() {
+  // `prefix`: esito dell'azione appena svolta, mostrato prima del prompt del turno.
+  startTurn(prefix = '') {
     if (this.status !== 'playing') return;
 
     this.turn += 1;
@@ -46,9 +47,10 @@ export class ScoundrelGame {
       this.room.push(this.dungeon.pop());
     }
 
-    this.message = this.room.length === 4
+    const prompt = this.room.length === 4
       ? (this.canAvoid ? 'Scegli una carta da affrontare oppure evita la Stanza.' : 'Scegli una carta da affrontare.')
       : 'Scegli le ultime carte della Stanza.';
+    this.message = prefix ? `${prefix} ${prompt}` : prompt;
   }
 
   avoidRoom() {
@@ -61,8 +63,7 @@ export class ScoundrelGame {
     this.room = [];
     this.previousTurnWasAvoided = true;
     this.lastAction = 'avoid';
-    this.message = 'Stanza evitata. Le quattro carte sono state spostate in fondo al Dungeon.';
-    this.startTurn();
+    this.startTurn('Stanza evitata. Le quattro carte sono state spostate in fondo al Dungeon.');
     return true;
   }
 
@@ -168,7 +169,7 @@ export class ScoundrelGame {
     if (this.cardsPlayedThisTurn === 3) {
       // Un turno affrontato normalmente interrompe la sequenza di evitamento.
       this.previousTurnWasAvoided = false;
-      this.startTurn();
+      this.startTurn(this.message);
     }
 
     if (this.dungeon.length === 0 && this.room.length === 0) {
@@ -208,7 +209,7 @@ export class ScoundrelGame {
         'È caduto nelle profondità, dopo aver dato tutto ciò che aveva.',
         'Qui finisce la sua impresa. Le tenebre hanno prevalso.'
       ];
-      this.message = deathMessages[Math.floor(Math.random() * deathMessages.length)];
+      this.message = deathMessages[Math.floor(this.rng() * deathMessages.length)];
       return true;
     }
 

@@ -65,7 +65,7 @@ function renderCard(card, { disabled = false, compact = false } = {}) {
 }
 
 function render() {
-  healthEl.textContent = `${game.health}/20`;
+  healthEl.textContent = `${Math.max(0, game.health)}/${game.startingHealth}`;
   const healthPercent = Math.max(0, Math.min(100, (game.health / game.startingHealth) * 100));
   const healthHue = healthPercent * 1.2;
   healthBarEl.style.setProperty('--health-percent', `${healthPercent}%`);
@@ -86,6 +86,7 @@ function render() {
   Array.from(roomEl.children).forEach(child => {
     if (!currentCardIds.has(child.dataset.cardId)) {
       child.remove();
+      hideCardInfo(); // la carta rimossa non emetterà mouseleave/blur
     }
   });
 
@@ -122,6 +123,7 @@ function handleCardClick(card) {
 }
 
 function openCardActionModal(card) {
+  hideCardInfo();
   modalCard.replaceChildren();
   const image = document.createElement('img');
   image.src = cardImagePath(card);
@@ -145,7 +147,8 @@ function openCardActionModal(card) {
     bareBtn.hidden = false;
     weaponBtn.hidden = false;
     weaponBtn.disabled = !game.weapon || !game.canUseWeapon(card);
-    bareBtn.focus();
+    // Focus sull'opzione meno dannosa, se disponibile: un Invio accidentale non deve costare Salute inutilmente.
+    (weaponBtn.disabled ? bareBtn : weaponBtn).focus();
   } else if (card.type === 'potion') {
     actionDescription.textContent = game.potionUsedThisTurn
       ? 'Puoi bere anche questa pozione, ma una sola pozione per turno ripristina Salute. Questa verrà scartata senza effetto.'
